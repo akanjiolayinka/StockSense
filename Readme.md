@@ -541,5 +541,3 @@ A formal academic citation will be provided when the research manuscript and pub
 **Research Focus:** Understanding how task relationships influence knowledge transfer, optimization, and performance in multi-task deep visual learning.
 
 **Author:** Olayinka Akanji
-
-**Repository:** TaskRelate
