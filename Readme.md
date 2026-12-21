@@ -342,7 +342,7 @@ The following measurements will also be considered:
 | Torchvision | Model architectures and image transformations |
 | ResNet-18 | Shared feature extraction backbone |
 | NumPy | Numerical operations |
-| OpenCV | Image preprocessing |
+| Pillow | Image preprocessing support |
 | Matplotlib | Visualization and result analysis |
 | Scikit-learn | Supporting statistical analysis |
 | TensorBoard | Training monitoring and experiment tracking |
@@ -415,9 +415,14 @@ taskrelate/
 │   ├── preprocess_data.py
 │   └── run_experiments.py
 │
+├── tests/
+├── utils/
+│   └── config.py
+│
 ├── requirements.txt
+├── requirements-dev.txt
 ├── .gitignore
-└── README.md
+└── Readme.md
 ```
 
 ## 14. Installation
@@ -432,9 +437,9 @@ taskrelate/
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/akanjiolayinka/taskrelate.git
+git clone https://github.com/akanjiolayinka/Investigating-Task-Relationships-and-Knowledge-Transfer-in-Multi-Task-Deep-Visual-Learning.git
 
-cd taskrelate
+cd Investigating-Task-Relationships-and-Knowledge-Transfer-in-Multi-Task-Deep-Visual-Learning
 ```
 
 ### Create a Virtual Environment
@@ -463,6 +468,46 @@ import torch
 print("PyTorch version:", torch.__version__)
 print("CUDA available:", torch.cuda.is_available())
 ```
+
+### Dataset and first run
+
+The loader reads the MATLAB v7.3 file directly; the dataset is not copied into
+the repository. By default, `../nyu_depth_v2_labeled.mat` is expected beside
+the repository. Change `data.path` in a config file to use another location.
+The supplied file has 894 raw semantic classes, and the configs use those
+native labels. For standard NYU-40 results, provide `labels40` or a class map
+and set `num_classes: 40`. See [data/README.md](./data/README.md) for details.
+
+Create deterministic train/validation/test splits before training:
+
+```bash
+python -m scripts.preprocess_data --config configs/multitask.yaml
+```
+
+Train the joint model and evaluate its held-out test split:
+
+```bash
+python -m training.train_multitask --config configs/multitask.yaml
+python -m evaluation.evaluate \
+  --config configs/multitask.yaml \
+  --checkpoint results/checkpoints/joint/best.pt \
+  --output results/tables/joint_test.json
+```
+
+Run the independent and pairwise baselines with
+`python -m scripts.run_experiments --mode all`. This runs all experiments
+sequentially and may take substantial GPU time. For task-gradient similarity
+and transfer comparisons, run:
+
+```bash
+python -m analysis.gradient_similarity \
+  --checkpoint results/checkpoints/joint/best.pt
+python -m analysis.transfer_analysis \
+  --independent results/tables/independent_test.json \
+  --joint results/tables/joint_test.json
+```
+
+Checkpoints, split files, logs, and generated results are ignored by Git.
 
 ## 15. Reproducibility
 
@@ -531,7 +576,7 @@ If this research is referenced, please cite the repository using its GitHub URL:
 TaskRelate: Investigating Task Relationships and
 Knowledge Transfer in Multi-Task Deep Visual Learning.
 
-GitHub: https://github.com/akanjiolayinka/taskrelate
+GitHub: https://github.com/akanjiolayinka/Investigating-Task-Relationships-and-Knowledge-Transfer-in-Multi-Task-Deep-Visual-Learning
 ```
 
 A formal academic citation will be provided when the research manuscript and publication details are available.

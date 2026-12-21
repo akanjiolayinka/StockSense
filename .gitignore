@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+data/raw/
+data/processed/
+results/checkpoints/
+results/figures/
+results/tables/
+results/logs/
+events.out.tfevents.*
+
+*.mat
+*.pt
+*.pth

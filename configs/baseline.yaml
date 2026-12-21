@@ -1,0 +1,34 @@
+seed: 42
+
+data:
+  path: ../nyu_depth_v2_labeled.mat
+  split_file: data/processed/splits.json
+  image_size: [256, 320]
+  batch_size: 8
+  workers: 4
+  labels_key: labels
+  class_mapping: null
+  num_classes: 894
+  ignore_index: 255
+  train_fraction: 0.7
+  validation_fraction: 0.15
+
+model:
+  pretrained: false
+  decoder_channels: 128
+
+training:
+  epochs: 30
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  gradient_clip_norm: 1.0
+  output_dir: results/checkpoints
+  log_dir: results/logs
+  device: auto
+  amp: true
+
+loss_weights:
+  segmentation: 1.0
+  depth: 1.0
+  normals: 1.0
+
